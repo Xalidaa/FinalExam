@@ -1,0 +1,55 @@
+﻿@using Exam.Areas.Admin.ViewModels
+@model List<GetWorkerVM>
+@{
+    int count = 0;
+}
+<div class="container-fluid">
+
+
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Workers</h6>
+        </div>
+        <div class="card-body">
+            <a asp-controller="Worker" asp-action="Create" class="btn btn-success" style="margin-bottom:10px" >Add Worker</a>
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Actions</th>
+                            
+                        </tr>
+                    </thead>
+                   
+                    <tbody>
+                        @foreach(GetWorkerVM getWorkerVM in Model)
+                        {
+                            count++;
+                            <tr>
+                                <td>@count</td>
+                                <td>
+                                    <img style="width:100%; max-width:110px;height:auto; border-radius:15%" src="~/assets/images/@getWorkerVM.Image" alt="image"/>
+                                </td>
+                                <td>@getWorkerVM.Name</td>
+                                <td>@getWorkerVM.Designation</td>
+                                <td>
+                                    <a asp-controller="Worker" asp-action="Update" asp-route-id="@getWorkerVM.Id" class="btn btn-warning" >Update</a>
+                                    <a asp-controller="Worker" asp-action="Delete" asp-route-id="@getWorkerVM.Id" class="btn btn-danger" >Delete</a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

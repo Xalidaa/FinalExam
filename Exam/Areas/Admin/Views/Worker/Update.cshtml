@@ -1,0 +1,35 @@
+﻿@using Exam.Areas.Admin.ViewModels
+@model UpdateWorkerVM
+<div class="content" style="padding:15px">
+    <h4>Update Worker</h4>
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <img style="width:100%; max-width:170px;height:auto" src="~/assets/images/@Model.Image" alt="image" />
+            <input asp-for="Image" class="form-control" hidden>
+           
+        </div>
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Name">
+            <span asp-validation-for="Name"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Designation">Designation</label>
+            <input asp-for="Designation" class="form-control" placeholder="Designation">
+            <span asp-validation-for="Designation"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Description">Description</label>
+            <input asp-for="Description" class="form-control" placeholder="Description">
+            <span asp-validation-for="Description"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ImageFile">ImageFile</label>
+            <input asp-for="ImageFile" class="form-control">
+            <span asp-validation-for="ImageFile"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button asp-controller="Worker" asp-action="Index" class="btn btn-secondary">Cancel</button>
+    </form>
+</div>

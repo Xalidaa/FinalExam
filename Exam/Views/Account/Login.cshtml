@@ -1,0 +1,27 @@
+﻿@using Exam.VewModels
+@model LoginVM
+<div class="content" style="padding:15px; margin:50px">
+    <h4>Welcome back!</h4>
+    <form method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="UserNameOrEmail">UserNameOrEmail</label>
+            <input asp-for="UserNameOrEmail" class="form-control" placeholder="UserNameOrEmail">
+            <span asp-validation-for="UserNameOrEmail"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" class="form-control">
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="form-check">
+            <input asp-for="IsPersisted" class="form-check-input" >
+            <label asp-for="IsPersisted" class="form-check-label" >Remember me</label>
+        </div>
+
+
+        <button type="submit" class="btn btn-success">Log in</button>
+        <button asp-controller="Home" asp-action="Index" class="btn btn-primary">Go back to Main Page</button>
+    </form>
+</div>
+
